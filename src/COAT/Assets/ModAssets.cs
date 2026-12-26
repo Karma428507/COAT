@@ -137,21 +137,20 @@ public class ModAssets
             Preview = prefab;
         });
 
-        LoadAsync<GameObject>("Multiplayer Sandbox Shop.prefab", prefab =>
+        // Doesn't exist in the current bundle
+        /*LoadAsync<GameObject>("Multiplayer Sandbox Shop.prefab", prefab =>
         {
             Object.DontDestroyOnLoad(prefab);
             FixMaterials(prefab);
 
             MultiplayerTerminal = prefab;
-        });
+        });*/
 
-#if ENABLE_PREFAB_UI
         // Loads the prefab UI into the prefabUI root
         LoadAsyncUI("Main Menu.prefab", "Main Menu Coat");
 
         // After loading the prefab UI, set them up
         Events.Post(PrefabUI.InitiateCanvas);
-#endif
     }
 
     /// <summary> Finds and loads an assets bundle. </summary>

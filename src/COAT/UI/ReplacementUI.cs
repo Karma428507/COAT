@@ -64,7 +64,6 @@ public static class ReplacementUI
         LobbyButton.GetComponentInChildren<Button>().onClick = new();
         LobbyButton.GetComponentInChildren<Button>().onClick.AddListener(() => UI.PushStack(Home.Instance));
 
-#if ENABLE_PREFAB_UI
         var LobbyButtonM = Tools.Instantiate(leftside.transform.Find("Continue").gameObject, leftside.transform);
         LobbyButtonM.name = "DEBUG DEBUG DEBUG";
         LobbyButtonM.transform.localPosition = new(450.5f, -220f, 0f);
@@ -75,8 +74,9 @@ public static class ReplacementUI
         LobbyButtonM.GetComponentInChildren<Button>().onClick = new();
         LobbyButtonM.GetComponentInChildren<Button>().onClick.AddListener(
             () => PrefabUI.EnableUI(PrefabUI.UI_SCREEN_HOME));
-        leftside.GetComponent<ObjectActivateInSequence>().objectsToActivate[5] = LobbyButtonM;
-#endif
+        
+        // Uncomment when you can work on implimenting the prefabs
+        //leftside.GetComponent<ObjectActivateInSequence>().objectsToActivate[5] = LobbyButtonM;
 
         // set the lobbybutton as the parent for the continue button so then they activate at the same time
         RectTransform LobbyButtonRect = LobbyButton.GetComponent<RectTransform>();
