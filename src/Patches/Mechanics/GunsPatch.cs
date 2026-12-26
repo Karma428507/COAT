@@ -1,12 +1,14 @@
 namespace Patches.Mechanics;
 
-using HarmonyLib;
-using UnityEngine;
-
 using COAT;
+using COAT.Chat;
 using COAT.Entities;
 using COAT.Net;
 using COAT.Net.Types;
+using COAT.UI;
+using COAT.UI.Overlay;
+using HarmonyLib;
+using UnityEngine;
 
 [HarmonyPatch]
 public class GunsPatch
@@ -33,6 +35,18 @@ public class GunsPatch
 public class ArmsPatch
 {
     static LocalPlayer lp => Networking.LocalPlayer;
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(FistControl), "ScrollArm")]
+    static void ArmChange()
+    {
+        Log.Debug("AAAAA");
+
+        if (UI.AnyMovementBlocking)
+            return;
+
+        Log.Debug("ok...");
+    }
 
     [HarmonyPostfix]
     [HarmonyPatch(typeof(Punch), "ActiveStart")]

@@ -131,6 +131,8 @@ public class ChatUI : CanvasSingleton<ChatUI>, IOverlayInterface
         }
     }
 
+    public bool IsTyping() => Shown;
+
     /// <summary> Sends a message to all other players. </summary>
     public void Send(string msg)
     {
