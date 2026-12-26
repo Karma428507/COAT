@@ -40,7 +40,8 @@ public class Spray : MonoBehaviour
         transform.position = position + direction.normalized * .01f;
         transform.rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(0, 180, 0);
 
-        AudioSource.PlayClipAtPoint(ModAssets.SpraySound, position);
+        // Also disabled because of bundle issues
+        //AudioSource.PlayClipAtPoint(ModAssets.SpraySound, position);
         SpawnDust();
     }
 

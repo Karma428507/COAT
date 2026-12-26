@@ -2,6 +2,8 @@
 
 using COAT.IO;
 using COAT.Net;
+using COAT.Net.Files;
+using COAT.Utils;
 using System;
 using System.Collections.Generic;
 
@@ -239,6 +241,9 @@ public abstract class Page
         Log.Debug("Post install");
 
         foreach (KeyValuePair<string, object> kvp in Properties)
-            Log.Debug($"\t- [{kvp.Key}]: {kvp.Value}");
+            Log.Debug($"\t- [{kvp.Key}]: {kvp.Value}, {kvp.Value.GetType()}");
+
+        // I hope this works
+        NetLoader.Upload(Tools.AccId, NetFile.NET_FILE_TYPE_PAGE_WORLD, data);
     }
 }
