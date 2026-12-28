@@ -99,7 +99,7 @@ public class NetLoader
 
                 // handle the downloaded spray
                 Events.OnDownload.Fire(type, id, rStream.Bytes(rStream.length));
-                Marshal.FreeHGlobal(stream.memory);
+                //Marshal.FreeHGlobal(stream.memory);
                 Streams.Remove(queue);
             }
 
