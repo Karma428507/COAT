@@ -91,15 +91,19 @@ public class NetLoader
             }
 
             stream.Bytes(r.Bytes(r.length - 7));
+
+            // Executes when the file is all loaded
             if (stream.Position >= stream.length)
             {
+                Reader rStream = (Reader)stream;
+
                 // handle the downloaded spray
-                Events.OnDownload.Fire(type, id, r.Bytes(r.length));
+                Events.OnDownload.Fire(type, id, rStream.Bytes(rStream.length));
                 Marshal.FreeHGlobal(stream.memory);
                 Streams.Remove(queue);
             }
 
-            //Log.Debug($"Downloaded {100f * stream.Position / stream.length:0.00}%");
+            Log.Debug($"Downloaded {100f * stream.Position / stream.length:0.00}%");
         }
 
     }

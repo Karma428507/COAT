@@ -15,7 +15,10 @@ public class Writer : IO
         Writer instance = new(Pointers.SoftBuffer.Allocate(memoryAmount), memoryAmount);
         cons(instance);
         result(instance.memory, instance.Position);
-    } 
+    }
+
+    public static implicit operator Reader(Writer instance) =>
+        new Reader(instance.memory, instance.length);
 
     /// <summary> Converts float to integer. </summary>
     public static unsafe int Float2Int(float value) => *(int*)&value;

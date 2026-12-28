@@ -12,6 +12,9 @@ public class Reader : IO
 
     public static void Read(IntPtr memory, int length, Action<Reader> cons) => cons(new(memory, length));
 
+    public static implicit operator Writer(Reader instance) =>
+        new Writer(instance.memory, instance.length);
+
     /// <summary> Converts integer to float. </summary>
     public static unsafe float Int2Float(int value) => *(float*)&value;
     /// <summary> Converts int to uint. </summary>

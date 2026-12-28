@@ -67,8 +67,8 @@ public class Events : MonoSingleton<Events>
 
         OnDownload += (type, owner, data) =>
         {
-            if (NetFile.IsPageRange(type))
-                OnPageDownload.Fire(type, owner, data);
+            //if (NetFile.IsPageRange(type))
+            //    OnPageDownload.Fire(type, owner, data);
         };
     }
 
