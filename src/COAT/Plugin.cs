@@ -119,6 +119,7 @@ public class Plugin : MonoBehaviour
 
         // Optimizations
         Administration.Load();
+        NetOptimizer.Load();
 
         // World management
         DoorManager.Load();

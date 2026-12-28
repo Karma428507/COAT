@@ -11,10 +11,13 @@ public class NetQueue
 
     public byte Type;
 
+    public bool Resolved;
+
     public NetQueue(uint ID, byte Type)
     {
         this.ID = ID;
         this.Type = Type;
+        this.Resolved = false;
     }
 
     public bool Compare(uint ID, byte Type) => this.ID == ID && this.Type == Type;

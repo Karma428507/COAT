@@ -100,12 +100,11 @@ public class NetLoader
                 // handle the downloaded spray
                 Events.OnDownload.Fire(type, id, rStream.Bytes(rStream.length));
                 //Marshal.FreeHGlobal(stream.memory);
-                Streams.Remove(queue);
+                queue.Resolved = true;
             }
 
             Log.Debug($"Downloaded {100f * stream.Position / stream.length:0.00}%");
         }
-
     }
 
     /// <summary> Only prints debug information of a complete net file after </summary>
