@@ -25,7 +25,7 @@ public class NetCache
     {
         NetQueue queue = new NetQueue(owner, type);
         queue.Resolved = true;
-        Cache[queue] = new NetFile(data);
+        this[queue] = new NetFile(data);
     }
 
     /// <summary> Adds a spray to the cache. </summary>
@@ -34,7 +34,7 @@ public class NetCache
     {
         NetQueue queue = new NetQueue(Tools.AccId, NetFile.NET_FILE_TYPE_SPRAY);
         queue.Resolved = true;
-        Cache[queue] = new NetFile(path);
+        this[queue] = new NetFile(path);
     }
 
     /// <summary> Allocates the stream data. </summary>
@@ -50,9 +50,9 @@ public class NetCache
             return null;
 
         queue.Resolved = true;
-        Cache[queue] = new NetFile(Stream[queue]);
+        this[queue] = new NetFile(GetStream(queue));
         Stream.Remove(queue);
-        return Cache[queue];
+        return this[queue];
     }
 
     /// <summary> Returns if there's a key from the streams dictionary. </summary>
@@ -90,7 +90,7 @@ public class NetCache
             return false;
         }
 
-        value = Get(queue);
+        value = this[queue];
         return true;
     }
 
@@ -103,6 +103,16 @@ public class NetCache
                 return true;
 
         return false;
+    }
+
+    /// <summary> Privite get function for stream. </summary>
+    private Writer GetStream(NetQueue key)
+    {
+        foreach (NetQueue queue in Stream.Keys)
+            if (queue == key)
+                return Stream[queue];
+
+        throw new System.Exception("Key could not be found");
     }
 
     /// <summary> Privite get function. </summary>
