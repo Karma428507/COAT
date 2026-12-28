@@ -16,8 +16,8 @@ public class NetLoader
 {
     /// <summary> Size of the packet that contains an net file chunk. </summary>
     public const int CHUNK_SIZE = 512;
-    /// <summary> List of all streams for net file loading. </summary>
-    public static Dictionary<NetQueue, Writer> Streams = new();
+    /// <summary> List of all streams for net file loading + cache system. </summary>
+    public static NetCache Streams;
 
     /// <summary> Mainly defines the download events. </summary>
     public static void Load()
@@ -71,7 +71,7 @@ public class NetLoader
 
         if (!r.Bool()) // Initial packet
         {
-            if (TryGetStream(queue, out var stream))
+            if (Streams.TryGetStream(queue, out var stream))
             {
                 Log.Warning("Overriding the old stream");
                 Marshal.FreeHGlobal(stream.memory);
@@ -80,11 +80,11 @@ public class NetLoader
             Log.Info("Downloading net file#" + id);
 
             int length = r.Int();
-            Streams[queue] = new(Marshal.AllocHGlobal(length), length);
+            Streams.AllocateStream(queue, length);
         }
         else // Data packet
         {
-            if (!TryGetStream(queue, out var stream))
+            if (!Streams.TryGetStream(queue, out var stream))
             {
                 Log.Error("Stream's initial packet was lost!");
                 return;
@@ -95,12 +95,8 @@ public class NetLoader
             // Executes when the file is all loaded
             if (stream.Position >= stream.length)
             {
-                Reader rStream = (Reader)stream;
-
-                // handle the downloaded spray
-                Events.OnDownload.Fire(type, id, rStream.Bytes(rStream.length));
-                //Marshal.FreeHGlobal(stream.memory);
-                queue.Resolved = true;
+                NetFile netFile = Streams.ResolveStream(queue);
+                Events.OnDownload.Fire(type, id, netFile.Data);
             }
 
             Log.Debug($"Downloaded {100f * stream.Position / stream.length:0.00}%");
@@ -112,22 +108,5 @@ public class NetLoader
     {
         Log.Debug("Null net file download completed.");
         Log.Debug($"\t- Owner: {owner}, Data length: {(data != null ? data.Length : "N/A")}");
-    }
-
-    /// <summary> Returns if there's a key from the streams dictionary. </summary>
-    private static bool TryGetStream(NetQueue queue, out Writer writer)
-    {
-        writer = null; // Set for now.
-
-        foreach (KeyValuePair<NetQueue, Writer> pair in Streams)
-        {
-            if (pair.Key == queue)
-            {
-                writer = pair.Value;
-                return true;
-            }
-        }
-
-        return false;
     }
 }

@@ -1,6 +1,7 @@
 namespace COAT.UI.Physical;
 
 using COAT.Assets;
+using COAT.Net.Files;
 using COAT.Net.Sprays;
 using COAT.Optimizations;
 using COAT.UI.Menus.Sub;
@@ -62,8 +63,8 @@ public class Spray : MonoBehaviour
 
     /// <summary> Updates the image's sprite. </summary>
     public void UpdateSprite() => image.sprite =
-        SprayManager.Cache.TryGetValue(owner, out var spray) && SpraySettings.Enabled && !Administration.BannedSprays.Contains(owner)
-        ? spray.Sprite : UIB.Checkmark;
+        NetLoader.Streams.TryGetValue(owner, NetFile.NET_FILE_TYPE_SPRAY, out var spray) && SpraySettings.Enabled && !Administration.BannedSprays.Contains(owner)
+        ? ((SprayFile)(spray)).Sprite : UIB.Checkmark;
 
     /// <summary> Spawns white dust particles. </summary>
     public void SpawnDust(int amount = 3, float scale = 1f)

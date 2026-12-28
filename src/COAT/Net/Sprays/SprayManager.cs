@@ -26,7 +26,7 @@ public class SprayManager
     /// <summary> Sprays spawned by players. </summary>
     public static Dictionary<uint, Spray> Sprays = new();
     /// <summary> Cached sprays of other players. </summary>
-    public static Dictionary<uint, SprayFile> Cache = new();
+    //public static Dictionary<uint, SprayFile> Cache = new();
 
     /// <summary> Subscribes to various events to synchronize sprays or clear cache. </summary>
     public static void Load()
@@ -37,18 +37,23 @@ public class SprayManager
         // clear the cache in offline game & upload the current spray if it was changed
         Events.OnLoaded += () =>
         {
-            if (LobbyController.Offline) Cache.Clear();
-            else UploadLocal();
+            //if (LobbyController.Offline) Cache.Clear();
+            //else UploadLocal();
+
+            if (LobbyController.Online) UploadLocal();
 
             foreach (var spray in Sprays.Values)
                 if (spray != null) spray.Lifetime = 60f;
         };
 
+        NetLoader.Streams[new NetQueue(Tools.AccId, NetFile.NET_FILE_TYPE_SPRAY)] = CurrentSpray;
+
+
         Events.OnLobbyEntered += () =>
         {
             Uploaded = LobbyController.IsOwner;
-            Cache.Clear();
-            Cache.Add(Tools.AccId, CurrentSpray);
+            //Cache.Clear();
+            //Cache.Add(Tools.AccId, CurrentSpray);
         };
     }
 
@@ -72,8 +77,8 @@ public class SprayManager
         CurrentSpray = spray;
         Uploaded = false;
 
-        Cache.Remove(Tools.AccId);
-        Cache.Add(Tools.AccId, CurrentSpray);
+        NetLoader.Streams.Remove(new NetQueue(Tools.AccId, NetFile.NET_FILE_TYPE_SPRAY));
+        NetLoader.Streams[Tools.AccId, NetFile.NET_FILE_TYPE_SPRAY] = CurrentSpray;
     }
 
     /// <summary> Spawns someone's spray in the given position. </summary>
@@ -85,10 +90,10 @@ public class SprayManager
             Sprays.Remove(owner);
         }
 
-        if (!Cache.ContainsKey(owner))
+        if (!NetLoader.Streams.ContainsKey(owner, NetFile.NET_FILE_TYPE_SPRAY))
         {
             if (owner == Tools.AccId)
-                Cache.Add(owner, CurrentSpray);
+                NetLoader.Streams[owner, NetFile.NET_FILE_TYPE_SPRAY] = CurrentSpray;
             else
                 NetRequester.Request(NetFile.NET_FILE_TYPE_SPRAY, owner);
         }
@@ -128,8 +133,8 @@ public class SprayManager
     /// <summary> Handles the downloaded spray and decides where to send it next. </summary>
     public static void HandleSpray(uint owner, byte[] data)
     {
-        Cache.Remove(owner);
-        Cache.Add(owner, new(data));
+        NetLoader.Streams.Remove(new NetQueue(owner, NetFile.NET_FILE_TYPE_SPRAY));
+        NetLoader.Streams.AddNetFile(NetFile.NET_FILE_TYPE_SPRAY, data, owner);
 
         // update the existing spray if there is one
         if (Sprays.TryGetValue(owner, out var spray)) spray.UpdateSprite();

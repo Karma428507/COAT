@@ -41,7 +41,7 @@ public class NetRequester
             {
                 // Upload spray files
                 case NetFile.NET_FILE_TYPE_SPRAY:
-                    if (SprayManager.Cache.TryGetValue(owner.ID, out var spray))
+                    if (NetLoader.Streams.TryGetValue(owner.ID, NetFile.NET_FILE_TYPE_SPRAY, out var spray))
                         NetLoader.Upload(owner.ID, owner.Type, spray.Data, (data, size) => Requests[owner].ForEach(con => Tools.Send(con, data, size)));
                     
                     break;

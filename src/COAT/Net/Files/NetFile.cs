@@ -1,7 +1,10 @@
 ﻿namespace COAT.Net.Files;
 
+using COAT.IO;
 using COAT.Net.Files;
+using System;
 using System.IO;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 /// <summary> Holds the virtual file being passed through packets when recieved. </summary>
@@ -33,6 +36,8 @@ public class NetFile
 
     /// <summary> Name of the file and path to it. </summary>
     public readonly string Name, Path;
+    /// <summary> If the NetFile is owned, that means no memory management is needed </summary>
+    public readonly bool Owned;
 
     private byte[] data;
     public byte[] Data => data ??= File.ReadAllBytes(Path);
@@ -41,12 +46,25 @@ public class NetFile
     {
         Name = System.IO.Path.GetFileNameWithoutExtension(path);
         Path = path;
+        Owned = true;
     }
 
     public NetFile(byte[] data)
     {
-        Name = Path = "Net";
+        Name = Path = "Client";
         this.data = data;
+        Owned = true;
+    }
+
+    public NetFile(Reader reader)
+    {
+        Name = Path = "Net";
+        this.data = new byte[reader.length];
+        Owned = false;
+
+        // So I didn't have to make a garbage collecting system this whole time...
+        Marshal.Copy(reader.memory, this.data, 0, reader.length);
+        Marshal.FreeHGlobal(reader.memory);
     }
 
     public static bool IsPageRange(byte type) => type >= NET_FILE_TYPE_PAGE_NULL && type <= NET_FILE_TYPE_PAGE_END;
