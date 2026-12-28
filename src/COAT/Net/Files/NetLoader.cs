@@ -17,7 +17,7 @@ public class NetLoader
     /// <summary> Size of the packet that contains an net file chunk. </summary>
     public const int CHUNK_SIZE = 512;
     /// <summary> List of all streams for net file loading + cache system. </summary>
-    public static NetCache Streams;
+    public static NetCache Streams = new();
 
     /// <summary> Mainly defines the download events. </summary>
     public static void Load()

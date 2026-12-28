@@ -17,6 +17,7 @@ public class NetCache
     /// <summary> Main cache that handles storing the NetFiles after processing. </summary>
     private Dictionary<NetQueue, NetFile> Cache = new();
 
+    public Dictionary<NetQueue, NetFile>.KeyCollection Keys => Cache.Keys;
 
     /// <summary> Adds a NetFile to the cache. </summary>
     public void AddNetFile(byte type, byte[] data) => AddNetFile(type, data, Tools.AccId);
@@ -81,16 +82,49 @@ public class NetCache
     }
 
     public bool TryGetValue(uint ID, byte type, out NetFile value) => TryGetValue(new NetQueue(ID, type), out value);
-    public bool TryGetValue(NetQueue queue, out NetFile value) => Cache.TryGetValue(queue, out value);
+    public bool TryGetValue(NetQueue queue, out NetFile value)
+    {
+        if (!ContainsKey(queue))
+        {
+            value = null;
+            return false;
+        }
+
+        value = Get(queue);
+        return true;
+    }
 
     /// <summary> Checks if a key exist (should ignore the Resolved flag). </summary>
     public bool ContainsKey(uint ID, byte type) => ContainsKey(new NetQueue(ID, type));
-    public bool ContainsKey(NetQueue key) => Cache.ContainsKey(key);
+    public bool ContainsKey(NetQueue key)
+    {
+        foreach (NetQueue queue in Cache.Keys)
+            if (queue == key)
+                return true;
+
+        return false;
+    }
+
+    /// <summary> Privite get function. </summary>
+    private NetFile Get(NetQueue key)
+    {
+        foreach (NetQueue queue in Cache.Keys)
+            if (queue == key)
+                return Cache[queue];
+
+        throw new System.Exception("Key could not be found");
+    }
+
+    /// <summary> Privite set function. </summary>
+    private void Set(NetQueue queue, NetFile file)
+    {
+        // Work on later
+    }
 
     // Quick way to access the dictionary
     public NetFile this[NetQueue key]
     {
-        get => Cache[key];
+        get => Get(key);
         set => Cache[key] = value;
     }
 

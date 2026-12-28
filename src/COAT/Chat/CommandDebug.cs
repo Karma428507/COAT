@@ -2,8 +2,12 @@ namespace COAT.Chat;
 
 using COAT.Content;
 using COAT.Net;
+using COAT.Net.Files;
 using COAT.Net.Pages;
+using COAT.UI.Physical;
+using COAT.Utils;
 using Steamworks;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -31,6 +35,15 @@ public class CommandDebug : CommandHandler
         {
             byte[] data = PageManager.World.GetFile();
             PageManager.World.SetPage(data);
+        });
+
+        Register("cache", "Prints the NetCaches", args =>
+        {
+            Chat.Receive($"Printing NetCaches {NetLoader.Streams.Keys.Count}");
+
+            // Issue: Same queue has multiple entries
+            foreach (NetQueue queue in NetLoader.Streams.Keys)
+                Chat.Receive($"\tID: {queue.ID}, Type: {queue.Type}, Size: {NetLoader.Streams[queue].Data.Length}");
         });
     }
 }

@@ -52,8 +52,7 @@ public class SprayManager
         Events.OnLobbyEntered += () =>
         {
             Uploaded = LobbyController.IsOwner;
-            //Cache.Clear();
-            //Cache.Add(Tools.AccId, CurrentSpray);
+            NetLoader.Streams[new NetQueue(Tools.AccId, NetFile.NET_FILE_TYPE_SPRAY)] = CurrentSpray;
         };
     }
 
