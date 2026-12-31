@@ -7,6 +7,7 @@ using COAT.Net.Pages;
 using COAT.UI.Physical;
 using COAT.Utils;
 using Steamworks;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,6 +45,11 @@ public class CommandDebug : CommandHandler
             // Issue: Same queue has multiple entries
             foreach (NetQueue queue in NetLoader.Streams.Keys)
                 Chat.Receive($"\tID: {queue.ID}, Type: {queue.Type}, Size: {NetLoader.Streams[queue].Data.Length}");
+        });
+
+        Register("download", "Download the caches", args =>
+        {
+            // WIP
         });
     }
 }

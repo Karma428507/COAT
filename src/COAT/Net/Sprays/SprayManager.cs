@@ -25,8 +25,6 @@ public class SprayManager
 
     /// <summary> Sprays spawned by players. </summary>
     public static Dictionary<uint, Spray> Sprays = new();
-    /// <summary> Cached sprays of other players. </summary>
-    //public static Dictionary<uint, SprayFile> Cache = new();
 
     /// <summary> Subscribes to various events to synchronize sprays or clear cache. </summary>
     public static void Load()

@@ -27,9 +27,9 @@ public class PageManager
     public const int PAGE_INDEX_SANDBOX = 0x01;
 
     /// <summary> Page for the main world settings (doors, deactive arenas). </summary>
-    public static WorldPage? World = new WorldPage();
+    public static WorldPage World = new WorldPage();
     /// <summary> Page for information in specific levels. </summary>
-    public static SpecialPage? Special = new SpecialPage();
+    public static SpecialPage Special = new SpecialPage();
 
     /* Pages to work on later
     /// <summary> Page for the enemies. </summary>
@@ -41,7 +41,7 @@ public class PageManager
 
     public static void Load()
     {
-        Events.OnLoaded += () =>
+        /*Events.OnLoaded += () =>
         {
             if (LobbyController.Offline)
                 return;
@@ -60,24 +60,19 @@ public class PageManager
             {
                 case NetFile.NET_FILE_TYPE_PAGE_WORLD:
                     Log.Debug("Downloading world page file");
+                    // This causes the crashing
                     World.SetPage(data);
                     break;
                 case NetFile.NET_FILE_TYPE_PAGE_SPECIAL:
                     Log.Debug("Downloading special page file");
                     Special.SetPage(data);
                     break;
-                default:
-                    Log.Debug("Treating as null page.");
-                    break;
             }
-        };
+        };*/
     }
 
     private static void CreatePages()
     {
-        if (World == null)
-            World = new WorldPage();
-        
         // For when I make special world syncs
         switch (Mapping.Scene)
         {
@@ -96,9 +91,6 @@ public class PageManager
 
     private static void ClientReset()
     {
-        World = null;
-        Special = null;
-
         NetRequester.Request(NetFile.NET_FILE_TYPE_PAGE_WORLD);
         NetRequester.Request(NetFile.NET_FILE_TYPE_PAGE_SPECIAL);
     }
