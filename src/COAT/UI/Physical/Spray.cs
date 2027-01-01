@@ -61,18 +61,10 @@ public class Spray : MonoBehaviour
     }
 
     /// <summary> Updates the image's sprite. </summary>
-    public void UpdateSprite()
-    {
-        bool HasSpray = NetLoader.Streams.TryGetValue(owner, NetFile.NET_FILE_TYPE_SPRAY, out NetFile spray);
-
-        Log.Debug($"HS: {HasSpray}, Type: {spray.GetType()}");
-
-
-        Sprite spriteCranberry = LoadSprite(spray.Data);
-
-        image.sprite = HasSpray && SpraySettings.Enabled && !Administration.BannedSprays.Contains(owner)
-        ? spriteCranberry : UIB.Checkmark;
-    }
+    public void UpdateSprite() =>
+        image.sprite = NetLoader.Streams.TryGetValue(owner, NetFile.NET_FILE_TYPE_SPRAY, out NetFile spray)
+            && SpraySettings.Enabled && !Administration.BannedSprays.Contains(owner)
+            ? LoadSprite(spray.Data) : UIB.Checkmark;
 
     public static Sprite LoadSprite(byte[] data)
     {
