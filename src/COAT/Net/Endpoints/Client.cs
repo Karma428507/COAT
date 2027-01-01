@@ -3,8 +3,8 @@
 using COAT.Content;
 using COAT.Entities;
 using COAT.IO;
-using COAT.Net.Files;
-using COAT.Net.Sprays;
+using COAT.Net.NetFiles;
+
 using COAT.Net.Types;
 using COAT.Net.Pages;
 using COAT.UI.Overlay;

@@ -1,11 +1,11 @@
-namespace COAT.Net.Sprays;
+namespace COAT.Net;
 
 using COAT.Assets;
 using COAT.Net;
+using COAT.Net.NetFiles;
 using COAT.UI.Menus.Sub;
 using COAT.UI.Physical;
 using COAT.Utils;
-using COAT.Net.Files;
 
 using System.Collections.Generic;
 using System.IO;
@@ -15,13 +15,16 @@ using UnityEngine;
 public class SprayManager
 {
     /// <summary> Spray currently selected by the local player. </summary>
-    public static SprayFile CurrentSpray;
+    public static NetFile CurrentSpray;
     /// <summary> Other sprays located in the sprays folder. </summary>
-    public static List<SprayFile> Loaded = new();
+    public static List<NetFile> Loaded = new();
     /// <summary> Folder containing the local sprays. </summary>
     public static string Folder => Path.Combine(Path.GetDirectoryName(Plugin.Instance.Location), "sprays");
     /// <summary> Whether the current spray has been uploaded. </summary>
     public static bool Uploaded;
+    /// <summary> List of supported image extensions. </summary>
+    public const string SUPPORTED = ".png.jpg.jpeg";
+
 
     /// <summary> Sprays spawned by players. </summary>
     public static Dictionary<uint, Spray> Sprays = new();
@@ -63,13 +66,13 @@ public class SprayManager
         if (!Directory.Exists(folder)) Directory.CreateDirectory(folder);
 
         else foreach (var file in Directory.EnumerateFiles(folder))
-                if (SprayFile.SUPPORTED.Contains(Path.GetExtension(file))) Loaded.Add(new(file));
+                if (SUPPORTED.Contains(Path.GetExtension(file))) Loaded.Add(new(file));
 
         Log.Info($"Loaded {Loaded.Count} sprays: {string.Join(", ", Loaded.ConvertAll(s => s.Name))}");
     }
 
     /// <summary> Sets the current spray. </summary>
-    public static void SetSpray(SprayFile spray)
+    public static void SetSpray(NetFile spray)
     {
         CurrentSpray = spray;
         Uploaded = false;

@@ -1,7 +1,7 @@
-﻿namespace COAT.Net.Files;
+﻿namespace COAT.Net.NetFiles;
 
 using COAT.IO;
-using COAT.Net.Files;
+using COAT.Net.NetFiles;
 using COAT.Utils;
 using System.Collections.Generic;
 using System.IO;

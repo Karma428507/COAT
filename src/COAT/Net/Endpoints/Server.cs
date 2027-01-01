@@ -3,9 +3,9 @@
 using COAT.Content;
 using COAT.Entities;
 using COAT.IO;
-using COAT.Net.Files;
+using COAT.Net.NetFiles;
 using COAT.Net.Pages;
-using COAT.Net.Sprays;
+
 using COAT.Net.Types;
 using COAT.Optimizations;
 using COAT.Utils;

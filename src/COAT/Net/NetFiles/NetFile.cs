@@ -1,7 +1,7 @@
-﻿namespace COAT.Net.Files;
+﻿namespace COAT.Net.NetFiles;
 
 using COAT.IO;
-using COAT.Net.Files;
+using COAT.Net.NetFiles;
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -32,7 +32,7 @@ public class NetFile
     public const byte NET_FILE_TYPE_PAGE_END = 0x7F;
 
     /// <summary> Max file size for the net file. </summary>
-    public const int MAX_FILE_SIZE = 0;
+    public const int MAX_FILE_SIZE = 256 * 1024;
 
     /// <summary> Name of the file and path to it. </summary>
     public readonly string Name, Path;

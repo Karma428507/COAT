@@ -1,8 +1,4 @@
-﻿namespace COAT.Net.Files;
-
-using COAT.Net.Files;
-using System.IO;
-using UnityEngine;
+﻿namespace COAT.Net.NetFiles;
 
 /// <summary> Holds the virtual file being passed through packets when recieved. </summary>
 public class NetQueue

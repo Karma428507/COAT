@@ -1,9 +1,7 @@
-﻿namespace COAT.Net.Files;
+﻿namespace COAT.Net.NetFiles;
 
 using COAT.Content;
 using COAT.Net.Pages;
-using COAT.Net.Sprays;
-using COAT.UI.Physical;
 using COAT.Utils;
 
 using Steamworks.Data;

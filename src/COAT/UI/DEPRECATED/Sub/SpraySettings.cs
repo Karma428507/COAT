@@ -1,17 +1,18 @@
 namespace COAT.UI.Menus.Sub;
 
+using COAT.Assets;
+using COAT.Net;
+using COAT.Net.NetFiles;
+using COAT.Optimizations;
+using COAT.UI.Physical;
+using COAT.Utils;
 using Steamworks;
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.UI;
-
-using COAT.Assets;
-using COAT.Net;
-using COAT.Net.Sprays;
-using COAT.Optimizations;
-using COAT.Utils;
-
 using static Utils.Pal;
 using static Utils.Rect;
 
@@ -86,12 +87,12 @@ public class SpraySettings : SettingsPage<SpraySettings>
         for (int i = 0; i < Mathf.Min(6, SprayManager.Loaded.Count); i++)
         {
             var spray = SprayManager.Loaded[i];
-            var n = " " + spray.ShortName();
+            var n = " " + ShortName(spray.Name);
             var r = Btn(28f + 48f * i);
 
             if (spray.Name == SprayManager.CurrentSpray?.Name)
                 UIB.Button(n, sprays, r, green, align: TextAnchor.MiddleLeft);
-            else if (spray.IsValid())
+            else if (IsValid(spray.Path))
                 UIB.Button(n, sprays, r, align: TextAnchor.MiddleLeft, clicked: () =>
                 {
                     SprayManager.SetSpray(spray);
@@ -104,7 +105,7 @@ public class SpraySettings : SettingsPage<SpraySettings>
         }
         if (SprayManager.Loaded.Count < 6) UIB.Button("+", sprays, Btn(28f + 48f * SprayManager.Loaded.Count), grey, clicked: OpenFolder);
 
-        preview.sprite = SprayManager.CurrentSpray != null ? SprayManager.CurrentSpray.Sprite : UIB.Checkmark;
+        preview.sprite = SprayManager.CurrentSpray != null ? Spray.LoadSprite(SprayManager.CurrentSpray.Data) : UIB.Checkmark;
         preview.preserveAspect = true;
 
         #endregion
@@ -153,6 +154,12 @@ public class SpraySettings : SettingsPage<SpraySettings>
 
         #endregion
     }
+
+    /// <summary> Whether the image fits the max size. </summary>
+    public bool IsValid(string path) => File.Exists(path) && new FileInfo(path).Length < NetFile.MAX_FILE_SIZE;
+
+    /// <summary> Shortens the name of the file. </summary>
+    public string ShortName(string name, int max = 21) => name.Length > max ? name.Substring(0, max - 3) + "..." : name;
 
     /// <summary> Updates the list of the loaded sprays and rebuilds the menu. </summary>
     public void Refresh()

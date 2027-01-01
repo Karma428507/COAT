@@ -1,8 +1,7 @@
 namespace COAT.UI.Physical;
 
 using COAT.Assets;
-using COAT.Net.Files;
-using COAT.Net.Sprays;
+using COAT.Net.NetFiles;
 using COAT.Optimizations;
 using COAT.UI.Menus.Sub;
 using COAT.Utils;
@@ -68,10 +67,19 @@ public class Spray : MonoBehaviour
 
         Log.Debug($"HS: {HasSpray}, Type: {spray.GetType()}");
 
-        SprayFile sprayFile = (SprayFile)spray;
+
+        Sprite spriteCranberry = LoadSprite(spray.Data);
 
         image.sprite = HasSpray && SpraySettings.Enabled && !Administration.BannedSprays.Contains(owner)
-        ? sprayFile.Sprite : UIB.Checkmark;
+        ? spriteCranberry : UIB.Checkmark;
+    }
+
+    public static Sprite LoadSprite(byte[] data)
+    {
+        Texture2D tex = new(2, 2) { filterMode = FilterMode.Point };
+        tex.LoadImage(data);
+
+        return Sprite.Create(tex, new(0f, 0f, tex.width, tex.height), Vector2.zero, 256);
     }
 
     /// <summary> Spawns white dust particles. </summary>

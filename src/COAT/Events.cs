@@ -1,7 +1,7 @@
 namespace COAT;
 
 using COAT.Net;
-using COAT.Net.Files;
+using COAT.Net.NetFiles;
 using COAT.Utils;
 
 using Steamworks;

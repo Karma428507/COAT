@@ -8,7 +8,7 @@ using COAT.Gamemode;
 using COAT.Input;
 using COAT.IO;
 using COAT.Net;
-using COAT.Net.Sprays;
+
 using COAT.Optimizations;
 using COAT.Net.Pages;
 using COAT.UI;
@@ -21,7 +21,7 @@ using HarmonyLib;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using COAT.Net.Files;
+using COAT.Net.NetFiles;
 
 /// <summary> Bootloader class needed to avoid destroying the mod by the game. </summary>
 [BepInPlugin("Karma.Coat", "COAT", Version.CURRENT)]

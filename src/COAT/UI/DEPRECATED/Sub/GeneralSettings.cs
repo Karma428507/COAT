@@ -4,7 +4,7 @@ using COAT.Assets;
 using COAT.Content;
 using COAT.Input;
 using COAT.Net;
-using COAT.Net.Sprays;
+
 using COAT.UI.Elements;
 
 using Steamworks;

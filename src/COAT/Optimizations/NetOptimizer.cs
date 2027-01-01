@@ -4,8 +4,8 @@ using COAT.Content;
 using COAT.IO;
 using COAT.Net;
 using COAT.Net.Endpoints;
-using COAT.Net.Files;
-using COAT.Net.Sprays;
+using COAT.Net.NetFiles;
+
 using COAT.UI.Menus.Sub;
 using COAT.Utils;
 using Steamworks.Ugc;

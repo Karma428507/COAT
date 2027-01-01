@@ -34,4 +34,13 @@ public static class FileManager
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         File.AppendAllLines(path, data);
     }
+
+    /// <summary> Writes the binary data to the directory. </summary>
+    /// <param name="path"> The path to the directory. </param>
+    /// <param name="data"> The binary data to be written. </param>
+    public static void CreateBinaryFile(string path, byte[] data)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        File.WriteAllBytes(path, data);
+    }
 }

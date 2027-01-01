@@ -1,9 +1,8 @@
-﻿namespace COAT.Net.Files;
+﻿namespace COAT.Net.NetFiles;
 
 using COAT.Content;
 using COAT.IO;
 using COAT.Net;
-using COAT.Net.Sprays;
 using COAT.UI.Menus.Sub;
 
 using System;
@@ -99,7 +98,7 @@ public class NetLoader
                 Events.OnDownload.Fire(type, id, netFile.Data);
             }
 
-            Log.Debug($"Downloaded {100f * stream.Position / stream.length:0.00}%");
+            //Log.Debug($"Downloaded {100f * stream.Position / stream.length:0.00}%");
         }
     }
 

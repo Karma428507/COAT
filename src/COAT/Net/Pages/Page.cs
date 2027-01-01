@@ -2,7 +2,7 @@
 
 using COAT.IO;
 using COAT.Net;
-using COAT.Net.Files;
+using COAT.Net.NetFiles;
 using COAT.Utils;
 using System;
 using System.Collections.Generic;

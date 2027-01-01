@@ -1,9 +1,10 @@
 namespace COAT.Chat;
 
 using COAT.Content;
+using COAT.IO;
 using COAT.Net;
-using COAT.Net.Files;
 using COAT.Net.Pages;
+using COAT.Net.NetFiles;
 using COAT.UI.Physical;
 using COAT.Utils;
 using Steamworks;
@@ -11,6 +12,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 /// <summary> The normal commands. </summary>
 public class CommandDebug : CommandHandler
@@ -49,7 +51,11 @@ public class CommandDebug : CommandHandler
 
         Register("download", "Download the caches", args =>
         {
-            // WIP
+            foreach (NetQueue queue in NetLoader.Streams.Keys)
+            {
+                string Path = FileManager.MergeDLLPath("downloads", $"ID{queue.ID}_{queue.Type}");
+                FileManager.CreateBinaryFile(Path, NetLoader.Streams[queue].Data);
+            }
         });
     }
 }
