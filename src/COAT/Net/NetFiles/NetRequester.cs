@@ -6,6 +6,8 @@ using COAT.Utils;
 
 using Steamworks.Data;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 
 /// <summary> Manages download requests. </summary>
 public class NetRequester
@@ -23,17 +25,6 @@ public class NetRequester
     {
         foreach (var owner in Requests.Keys)
         {
-            void pageUpload(Page page)
-            {
-                if (page == null)
-                {
-                    Log.Error("Error, unknown page being uploaded.");
-                    return;
-                }
-
-                NetLoader.Upload(owner.ID, owner.Type, page.GetFile(), (data, size) => Requests[owner].ForEach(con => Tools.Send(con, data, size)));
-            }
-
             // NetFile types
             switch (owner.Type)
             {
@@ -46,10 +37,11 @@ public class NetRequester
 
                 // Pages
                 case NetFile.NET_FILE_TYPE_PAGE_WORLD:
-                    pageUpload(PageManager.World);
+                    string json = PageManager.World.GetJSON();
+                    NetLoader.Upload(owner.ID, owner.Type, Encoding.ASCII.GetBytes(json), (data, size) => Requests[owner].ForEach(con => Tools.Send(con, data, size)));
                     break;
                 case NetFile.NET_FILE_TYPE_PAGE_SPECIAL:
-                    pageUpload(PageManager.Special);
+                    //pageUpload(PageManager.Special);
                     break;
 
                 default:

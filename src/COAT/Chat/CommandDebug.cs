@@ -36,8 +36,12 @@ public class CommandDebug : CommandHandler
 
         Register("world", "Prints the world data", args =>
         {
-            byte[] data = PageManager.World.GetFile();
-            PageManager.World.SetPage(data);
+            string JSON = PageManager.World.GetJSON();
+
+            if (JSON != null)
+                Chat.Receive(JSON);
+
+            PageManager.World.SetPage(JSON);
         });
 
         Register("cache", "Prints the NetCaches", args =>

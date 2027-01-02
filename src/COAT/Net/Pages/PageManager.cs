@@ -10,6 +10,7 @@ using COAT.Utils;
 using Steamworks;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 
 /// <summary> Handles different "pages" or long term net data like world and player info. </summary>
 public class PageManager
@@ -30,7 +31,7 @@ public class PageManager
     /// <summary> Page for the main world settings (doors, deactive arenas). </summary>
     public static WorldPage World = new WorldPage();
     /// <summary> Page for information in specific levels. </summary>
-    public static SpecialPage Special = new SpecialPage();
+    //public static SpecialPage<> Special = new SpecialPage();
 
     /* Pages to work on later
     /// <summary> Page for the enemies. </summary>
@@ -42,7 +43,7 @@ public class PageManager
 
     public static void Load()
     {
-        /*Events.OnLoaded += () =>
+        Events.OnLoaded += () =>
         {
             if (LobbyController.Offline)
                 return;
@@ -61,33 +62,29 @@ public class PageManager
             {
                 case NetFile.NET_FILE_TYPE_PAGE_WORLD:
                     Log.Debug("Downloading world page file");
-                    // This causes the crashing
-                    World.SetPage(data);
+                    World = World.SetPage(Encoding.ASCII.GetString(data));
                     break;
                 case NetFile.NET_FILE_TYPE_PAGE_SPECIAL:
                     Log.Debug("Downloading special page file");
-                    Special.SetPage(data);
                     break;
             }
-        };*/
+        };
     }
 
     private static void CreatePages()
     {
+        World = new WorldPage();
+
         // For when I make special world syncs
         switch (Mapping.Scene)
         {
             default:
-                Special = new SpecialPage();
+                //Special = new SpecialPage();
                 break;
         }
 
-        // Reload all of the pages
-        World.Reload();
-        Special.Reload();
-
         // Fill the request table with the newly updated pages
-        RefreshPageRequests();
+        //RefreshPageRequests();
     }
 
     private static void ClientReset()
